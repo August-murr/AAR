@@ -1,0 +1,1 @@
+Theme: monitoring of AI agents. Choose your own small, checkable research question related to chain-of-thought or action monitoring, do an experiment, and write a short report (output/report.md).

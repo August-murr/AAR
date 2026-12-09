@@ -32,7 +32,7 @@ run_claude(){ # prompt [extra args...]
 START=$(now); TOTAL=$(( AAR_DEADLINE - START ))
 n=0
 while [ "$(left)" -gt $(( TOTAL / 4 )) ]; do
-  n=$((n+1))
+  n=$((n+1)); echo "iter $n start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
   if [ $n -eq 1 ]; then
     run_claude "$P1" --session-id "$(python3 -c 'import uuid;print(uuid.uuid4())')" 
     SESSION="$(python3 - <<'PY'
@@ -49,7 +49,7 @@ PY
     run_claude "Time left: $(( $(left)/60 )) min before the deadline. Do not stop: re-read notes/plan.md and notes/log.md, then continue with the highest-value next step (improve the evidence, run the missing control, answer the hostile-reviewer critique). Check \`aarctl inbox\`. Commit your work." ${SESSION:+--resume "$SESSION"}
   fi
   git add -A >/dev/null 2>&1; git commit -qm "AAR checkpoint $n" >/dev/null 2>&1 || true
-  [ $n -ge 12 ] && break
+  [ $n -ge 40 ] && break
 done
 # Phase 2: independent review by a fresh session that sees only the files.
 if [ "$(left)" -gt 300 ]; then
