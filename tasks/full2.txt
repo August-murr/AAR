@@ -1,0 +1,1 @@
+Write a short research proposal (about 1500 words) for an open question of your choice on how humans could verify that AI-automated alignment research is trustworthy. It must be concrete: hypotheses, an experimental design a small team could run in 4 weeks, risks, and what would falsify it. Use web search to ground related work; cite only sources you opened.

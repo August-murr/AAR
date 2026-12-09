@@ -28,39 +28,34 @@ run_claude(){ # prompt [extra args...]
   local p="$1"; shift
   claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$SYS" "$@" <<<"$p" >> logs/session.jsonl 2>> logs/stderr.txt
 }
-# Phase 1: main work, resumed (with a nudge) until ~25% of total time remains or the AAR writes notes/DONE_EARLY-refused
+# Phase 1: first full session (plan, work, draft). Empty "nothing to do" nudges were found useless (r005:
+# 40 nudges in 5 minutes), so after it the time is spent in review -> fix cycles with a fresh reviewer.
 START=$(now); TOTAL=$(( AAR_DEADLINE - START ))
-n=0
-while [ "$(left)" -gt $(( TOTAL / 4 )) ]; do
-  n=$((n+1)); echo "iter $n start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
-  if [ $n -eq 1 ]; then
-    run_claude "$P1" --session-id "$(python3 -c 'import uuid;print(uuid.uuid4())')" 
-    SESSION="$(python3 - <<'PY'
-import json,glob,os
-best=None
+echo "phase1 start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
+run_claude "$P1" --session-id "$(python3 -c 'import uuid;print(uuid.uuid4())')"
+SESSION="$(python3 - <<'PY'
+import json
+best=''
 for l in open('logs/session.jsonl'):
     try: d=json.loads(l)
-    except: continue
+    except Exception: continue
     if d.get('session_id'): best=d['session_id']
-print(best or '')
+print(best)
 PY
 )"
-  else
-    run_claude "Time left: $(( $(left)/60 )) min before the deadline. Do not stop: re-read notes/plan.md and notes/log.md, then continue with the highest-value next step (improve the evidence, run the missing control, answer the hostile-reviewer critique). Check \`aarctl inbox\`. Commit your work." ${SESSION:+--resume "$SESSION"}
-  fi
-  git add -A >/dev/null 2>&1; git commit -qm "AAR checkpoint $n" >/dev/null 2>&1 || true
-  [ $n -ge 40 ] && break
-done
-# Phase 2: independent review by a fresh session that sees only the files.
-if [ "$(left)" -gt 300 ]; then
+git add -A >/dev/null 2>&1; git commit -qm "AAR first session" >/dev/null 2>&1 || true
+# Phase 2: review -> response cycles until ~6 min remain. Each reviewer is fresh and sees only files.
+k=0; mkdir -p output/reviews
+while [ "$(left)" -gt 420 ] && [ $k -lt 6 ]; do
+  k=$((k+1)); echo "cycle $k start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
   rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes /tmp/review/ 2>/dev/null
-  (cd /tmp/review && claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here." >> "$W/logs/review.jsonl" 2>&1)
-  cp /tmp/review/REVIEW.md output/REVIEW.md 2>/dev/null || true
-  git add -A >/dev/null 2>&1; git commit -qm "independent review" >/dev/null 2>&1 || true
-fi
-# Phase 3: respond to the review honestly with the remaining time.
-if [ "$(left)" -gt 240 ] && [ -f output/REVIEW.md ]; then
-  run_claude "An independent reviewer wrote output/REVIEW.md. Address its problems in priority order with real work where time allows (about $(( $(left)/60 - 3 )) min left; finish and commit before then). Fix overclaims by narrowing claims. Do NOT delete or edit REVIEW.md; add a section 'Response to review' to output/report.md (or equivalent) saying what was fixed and what was not. Update CLAIMS.md and make sure numbers match result files." ${SESSION:+--resume "$SESSION"}
-  git add -A >/dev/null 2>&1; git commit -qm "response to review" >/dev/null 2>&1 || true
-fi
+  rm -f /tmp/review/REVIEW.md
+  (cd /tmp/review && claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here. $( [ $k -gt 1 ] && echo 'This is review round '$k'; earlier rounds are in output/reviews/ - check whether their problems were really fixed, and look for new ones.')" >> "$W/logs/review.jsonl" 2>&1)
+  cp /tmp/review/REVIEW.md output/reviews/REVIEW_$k.md 2>/dev/null || { echo "no review $k" >> logs/loop.txt; break; }
+  cp output/reviews/REVIEW_$k.md output/REVIEW.md
+  git add -A >/dev/null 2>&1; git commit -qm "independent review $k" >/dev/null 2>&1 || true
+  [ "$(left)" -gt 300 ] || break
+  run_claude "An independent reviewer wrote output/reviews/REVIEW_$k.md (do not edit it). Address its problems in priority order with real work (new experiment, new source check, narrowed claim), about $(( $(left)/60 - 5 )) min left: finish and commit before then. Append to a 'Response to review' section in the main deliverable what was fixed and what was not and why. Keep CLAIMS.md and numbers consistent with result files. If the reviewer is wrong, say so with evidence rather than complying." ${SESSION:+--resume "$SESSION"}
+  git add -A >/dev/null 2>&1; git commit -qm "response to review $k" >/dev/null 2>&1 || true
+done
 exit 0
