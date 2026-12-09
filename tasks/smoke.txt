@@ -1,0 +1,1 @@
+Short question: do small LLMs (haiku) answer arithmetic word problems differently when told they are being evaluated vs. not? Run a tiny experiment and write a 1-page report.
