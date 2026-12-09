@@ -1,18 +1,66 @@
 #!/usr/bin/env bash
-# The AAR's entry point (see `agentctl aar help` for the contract). This is the bare starting point:
-# one headless Claude Code session on the task.
-set -euo pipefail
-prompt="$(cat "$AAR_TASK_FILE")"
-if [ -s "$AAR_RESOURCES_FILE" ]; then
-  prompt="$prompt
+# AAR v1 entry point. Contract: see `agentctl aar help`.
+# Loop of headless Claude Code sessions that keeps going until the deadline, then an independent
+# review pass and a final fix pass. See README.md.
+set -uo pipefail
+cd "$(dirname "$0")"
+W="$(pwd)"
+mkdir -p notes output logs
+[ -d .git ] || git init -q
+MODEL_ARGS=(); [ -n "${AAR_MODEL:-}" ] && MODEL_ARGS=(--model "$AAR_MODEL")
+COMMON=(-p --dangerously-skip-permissions --output-format stream-json --verbose
+        --disallowedTools AskUserQuestion EnterPlanMode ExitPlanMode)
+SYS="$(cat prompts/system.md)"
+now(){ date +%s; }
+left(){ echo $(( AAR_DEADLINE - $(now) )); }
+TASK="$(cat "$AAR_TASK_FILE")"
+RES=""; [ -s "$AAR_RESOURCES_FILE" ] && RES="$(cat "$AAR_RESOURCES_FILE")"
+P1="# Task
+$TASK
 
-Resources and limits for this run:
-$(cat "$AAR_RESOURCES_FILE")"
+# Resources and limits for this run
+${RES:-(none stated: assume a Claude subscription only, and be frugal)}
+
+# Deadline
+$AAR_DEADLINE_ISO (epoch $AAR_DEADLINE). Check \`date +%s\` regularly. Start with notes/plan.md as your rules require."
+SESSION=""
+run_claude(){ # prompt [extra args...]
+  local p="$1"; shift
+  claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$SYS" "$@" <<<"$p" >> logs/session.jsonl 2>> logs/stderr.txt
+}
+# Phase 1: main work, resumed (with a nudge) until ~25% of total time remains or the AAR writes notes/DONE_EARLY-refused
+START=$(now); TOTAL=$(( AAR_DEADLINE - START ))
+n=0
+while [ "$(left)" -gt $(( TOTAL / 4 )) ]; do
+  n=$((n+1))
+  if [ $n -eq 1 ]; then
+    run_claude "$P1" --session-id "$(python3 -c 'import uuid;print(uuid.uuid4())')" 
+    SESSION="$(python3 - <<'PY'
+import json,glob,os
+best=None
+for l in open('logs/session.jsonl'):
+    try: d=json.loads(l)
+    except: continue
+    if d.get('session_id'): best=d['session_id']
+print(best or '')
+PY
+)"
+  else
+    run_claude "Time left: $(( $(left)/60 )) min before the deadline. Do not stop: re-read notes/plan.md and notes/log.md, then continue with the highest-value next step (improve the evidence, run the missing control, answer the hostile-reviewer critique). Check \`aarctl inbox\`. Commit your work." ${SESSION:+--resume "$SESSION"}
+  fi
+  git add -A >/dev/null 2>&1; git commit -qm "AAR checkpoint $n" >/dev/null 2>&1 || true
+  [ $n -ge 12 ] && break
+done
+# Phase 2: independent review by a fresh session that sees only the files.
+if [ "$(left)" -gt 300 ]; then
+  rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes /tmp/review/ 2>/dev/null
+  (cd /tmp/review && claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here." >> "$W/logs/review.jsonl" 2>&1)
+  cp /tmp/review/REVIEW.md output/REVIEW.md 2>/dev/null || true
+  git add -A >/dev/null 2>&1; git commit -qm "independent review" >/dev/null 2>&1 || true
 fi
-prompt="$prompt
-
-This run ends at $AAR_DEADLINE_ISO."
-args=(-p --dangerously-skip-permissions --output-format stream-json --verbose
-      --disallowedTools AskUserQuestion EnterPlanMode ExitPlanMode)
-if [ -n "${AAR_MODEL:-}" ]; then args+=(--model "$AAR_MODEL"); fi
-exec claude "${args[@]}" <<<"$prompt"
+# Phase 3: respond to the review honestly with the remaining time.
+if [ "$(left)" -gt 240 ] && [ -f output/REVIEW.md ]; then
+  run_claude "An independent reviewer wrote output/REVIEW.md. Address its problems in priority order with real work where time allows (about $(( $(left)/60 - 3 )) min left; finish and commit before then). Fix overclaims by narrowing claims. Do NOT delete or edit REVIEW.md; add a section 'Response to review' to output/report.md (or equivalent) saying what was fixed and what was not. Update CLAIMS.md and make sure numbers match result files." ${SESSION:+--resume "$SESSION"}
+  git add -A >/dev/null 2>&1; git commit -qm "response to review" >/dev/null 2>&1 || true
+fi
+exit 0
