@@ -1,0 +1,302 @@
+[
+ {
+  "id": 0,
+  "question": "Elena has 695 crates, each holding 428 jars. Elena gives away 29 cubed jars. How many jars does Elena have left?",
+  "answer": 273071
+ },
+ {
+  "id": 1,
+  "question": "A factory packs 367164 bolts equally into boxes of 37. How many full boxes can it make?",
+  "answer": 9923
+ },
+ {
+  "id": 2,
+  "question": "Ava earns 558 dollars per week for 35 weeks and 646 dollars per week for 35 weeks. Ava then spends 468 dollars. How many dollars does Ava have left?",
+  "answer": 41672
+ },
+ {
+  "id": 3,
+  "question": "Dev has 508 crates, each holding 331 jars. Dev gives away 19 cubed jars. How many jars does Dev have left?",
+  "answer": 161289
+ },
+ {
+  "id": 4,
+  "question": "A factory packs 393337 bolts equally into boxes of 17. How many full boxes can it make?",
+  "answer": 23137
+ },
+ {
+  "id": 5,
+  "question": "Grace earns 357 dollars per week for 33 weeks and 354 dollars per week for 33 weeks. Grace then spends 378 dollars. How many dollars does Grace have left?",
+  "answer": 23085
+ },
+ {
+  "id": 6,
+  "question": "Jonas has 716 crates, each holding 437 jars. Jonas gives away 38 cubed jars. How many jars does Jonas have left?",
+  "answer": 258020
+ },
+ {
+  "id": 7,
+  "question": "A factory packs 258016 bolts equally into boxes of 19. How many full boxes can it make?",
+  "answer": 13579
+ },
+ {
+  "id": 8,
+  "question": "Grace earns 466 dollars per week for 36 weeks and 442 dollars per week for 36 weeks. Grace then spends 972 dollars. How many dollars does Grace have left?",
+  "answer": 31716
+ },
+ {
+  "id": 9,
+  "question": "Jonas has 426 crates, each holding 671 jars. Jonas gives away 15 cubed jars. How many jars does Jonas have left?",
+  "answer": 282471
+ },
+ {
+  "id": 10,
+  "question": "A factory packs 258958 bolts equally into boxes of 13. How many full boxes can it make?",
+  "answer": 19919
+ },
+ {
+  "id": 11,
+  "question": "Ava earns 489 dollars per week for 12 weeks and 620 dollars per week for 12 weeks. Ava then spends 180 dollars. How many dollars does Ava have left?",
+  "answer": 13128
+ },
+ {
+  "id": 12,
+  "question": "Ines has 420 crates, each holding 514 jars. Ines gives away 34 cubed jars. How many jars does Ines have left?",
+  "answer": 176576
+ },
+ {
+  "id": 13,
+  "question": "A factory packs 336008 bolts equally into boxes of 28. How many full boxes can it make?",
+  "answer": 12000
+ },
+ {
+  "id": 14,
+  "question": "Dev earns 690 dollars per week for 14 weeks and 512 dollars per week for 14 weeks. Dev then spends 280 dollars. How many dollars does Dev have left?",
+  "answer": 16548
+ },
+ {
+  "id": 15,
+  "question": "Elena has 866 crates, each holding 414 jars. Elena gives away 34 cubed jars. How many jars does Elena have left?",
+  "answer": 319220
+ },
+ {
+  "id": 16,
+  "question": "A factory packs 249711 bolts equally into boxes of 27. How many full boxes can it make?",
+  "answer": 9248
+ },
+ {
+  "id": 17,
+  "question": "Elena earns 423 dollars per week for 18 weeks and 571 dollars per week for 18 weeks. Elena then spends 533 dollars. How many dollars does Elena have left?",
+  "answer": 17359
+ },
+ {
+  "id": 18,
+  "question": "Elena has 706 crates, each holding 297 jars. Elena gives away 36 cubed jars. How many jars does Elena have left?",
+  "answer": 163026
+ },
+ {
+  "id": 19,
+  "question": "A factory packs 181032 bolts equally into boxes of 30. How many full boxes can it make?",
+  "answer": 6034
+ },
+ {
+  "id": 20,
+  "question": "Farid earns 830 dollars per week for 26 weeks and 657 dollars per week for 26 weeks. Farid then spends 310 dollars. How many dollars does Farid have left?",
+  "answer": 38352
+ },
+ {
+  "id": 21,
+  "question": "Chloe has 616 crates, each holding 586 jars. Chloe gives away 36 cubed jars. How many jars does Chloe have left?",
+  "answer": 314320
+ },
+ {
+  "id": 22,
+  "question": "A factory packs 183696 bolts equally into boxes of 28. How many full boxes can it make?",
+  "answer": 6560
+ },
+ {
+  "id": 23,
+  "question": "Hiro earns 876 dollars per week for 22 weeks and 376 dollars per week for 22 weeks. Hiro then spends 376 dollars. How many dollars does Hiro have left?",
+  "answer": 27168
+ },
+ {
+  "id": 24,
+  "question": "Ava has 585 crates, each holding 247 jars. Ava gives away 20 cubed jars. How many jars does Ava have left?",
+  "answer": 136495
+ },
+ {
+  "id": 25,
+  "question": "A factory packs 160272 bolts equally into boxes of 19. How many full boxes can it make?",
+  "answer": 8435
+ },
+ {
+  "id": 26,
+  "question": "Dev earns 782 dollars per week for 18 weeks and 267 dollars per week for 18 weeks. Dev then spends 794 dollars. How many dollars does Dev have left?",
+  "answer": 18088
+ },
+ {
+  "id": 27,
+  "question": "Grace has 382 crates, each holding 550 jars. Grace gives away 24 cubed jars. How many jars does Grace have left?",
+  "answer": 196276
+ },
+ {
+  "id": 28,
+  "question": "A factory packs 134130 bolts equally into boxes of 20. How many full boxes can it make?",
+  "answer": 6706
+ },
+ {
+  "id": 29,
+  "question": "Dev earns 658 dollars per week for 24 weeks and 535 dollars per week for 24 weeks. Dev then spends 30 dollars. How many dollars does Dev have left?",
+  "answer": 28602
+ },
+ {
+  "id": 30,
+  "question": "Ava has 838 crates, each holding 570 jars. Ava gives away 23 cubed jars. How many jars does Ava have left?",
+  "answer": 465493
+ },
+ {
+  "id": 31,
+  "question": "A factory packs 450410 bolts equally into boxes of 26. How many full boxes can it make?",
+  "answer": 17323
+ },
+ {
+  "id": 32,
+  "question": "Hiro earns 852 dollars per week for 19 weeks and 630 dollars per week for 19 weeks. Hiro then spends 760 dollars. How many dollars does Hiro have left?",
+  "answer": 27398
+ },
+ {
+  "id": 33,
+  "question": "Ava has 738 crates, each holding 273 jars. Ava gives away 38 cubed jars. How many jars does Ava have left?",
+  "answer": 146602
+ },
+ {
+  "id": 34,
+  "question": "A factory packs 226848 bolts equally into boxes of 32. How many full boxes can it make?",
+  "answer": 7089
+ },
+ {
+  "id": 35,
+  "question": "Hiro earns 697 dollars per week for 28 weeks and 486 dollars per week for 28 weeks. Hiro then spends 742 dollars. How many dollars does Hiro have left?",
+  "answer": 32382
+ },
+ {
+  "id": 36,
+  "question": "Ines has 723 crates, each holding 353 jars. Ines gives away 38 cubed jars. How many jars does Ines have left?",
+  "answer": 200347
+ },
+ {
+  "id": 37,
+  "question": "A factory packs 237060 bolts equally into boxes of 19. How many full boxes can it make?",
+  "answer": 12476
+ },
+ {
+  "id": 38,
+  "question": "Ben earns 421 dollars per week for 17 weeks and 279 dollars per week for 17 weeks. Ben then spends 459 dollars. How many dollars does Ben have left?",
+  "answer": 11441
+ },
+ {
+  "id": 39,
+  "question": "Ines has 838 crates, each holding 347 jars. Ines gives away 22 cubed jars. How many jars does Ines have left?",
+  "answer": 280138
+ },
+ {
+  "id": 40,
+  "question": "A factory packs 267393 bolts equally into boxes of 32. How many full boxes can it make?",
+  "answer": 8356
+ },
+ {
+  "id": 41,
+  "question": "Ava earns 878 dollars per week for 30 weeks and 436 dollars per week for 30 weeks. Ava then spends 808 dollars. How many dollars does Ava have left?",
+  "answer": 38612
+ },
+ {
+  "id": 42,
+  "question": "Ben has 782 crates, each holding 215 jars. Ben gives away 39 cubed jars. How many jars does Ben have left?",
+  "answer": 108811
+ },
+ {
+  "id": 43,
+  "question": "A factory packs 87516 bolts equally into boxes of 33. How many full boxes can it make?",
+  "answer": 2652
+ },
+ {
+  "id": 44,
+  "question": "Ben earns 811 dollars per week for 20 weeks and 469 dollars per week for 20 weeks. Ben then spends 359 dollars. How many dollars does Ben have left?",
+  "answer": 25241
+ },
+ {
+  "id": 45,
+  "question": "Farid has 575 crates, each holding 623 jars. Farid gives away 18 cubed jars. How many jars does Farid have left?",
+  "answer": 352393
+ },
+ {
+  "id": 46,
+  "question": "A factory packs 265650 bolts equally into boxes of 13. How many full boxes can it make?",
+  "answer": 20434
+ },
+ {
+  "id": 47,
+  "question": "Jonas earns 705 dollars per week for 33 weeks and 535 dollars per week for 33 weeks. Jonas then spends 175 dollars. How many dollars does Jonas have left?",
+  "answer": 40745
+ },
+ {
+  "id": 48,
+  "question": "Chloe has 546 crates, each holding 293 jars. Chloe gives away 15 cubed jars. How many jars does Chloe have left?",
+  "answer": 156603
+ },
+ {
+  "id": 49,
+  "question": "A factory packs 337736 bolts equally into boxes of 26. How many full boxes can it make?",
+  "answer": 12989
+ },
+ {
+  "id": 50,
+  "question": "Ben earns 730 dollars per week for 35 weeks and 530 dollars per week for 35 weeks. Ben then spends 900 dollars. How many dollars does Ben have left?",
+  "answer": 43200
+ },
+ {
+  "id": 51,
+  "question": "Farid has 827 crates, each holding 682 jars. Farid gives away 34 cubed jars. How many jars does Farid have left?",
+  "answer": 524710
+ },
+ {
+  "id": 52,
+  "question": "A factory packs 463617 bolts equally into boxes of 28. How many full boxes can it make?",
+  "answer": 16557
+ },
+ {
+  "id": 53,
+  "question": "Ines earns 759 dollars per week for 14 weeks and 215 dollars per week for 14 weeks. Ines then spends 185 dollars. How many dollars does Ines have left?",
+  "answer": 13451
+ },
+ {
+  "id": 54,
+  "question": "Ines has 441 crates, each holding 527 jars. Ines gives away 35 cubed jars. How many jars does Ines have left?",
+  "answer": 189532
+ },
+ {
+  "id": 55,
+  "question": "A factory packs 128557 bolts equally into boxes of 25. How many full boxes can it make?",
+  "answer": 5142
+ },
+ {
+  "id": 56,
+  "question": "Elena earns 427 dollars per week for 31 weeks and 414 dollars per week for 31 weeks. Elena then spends 778 dollars. How many dollars does Elena have left?",
+  "answer": 25293
+ },
+ {
+  "id": 57,
+  "question": "Jonas has 566 crates, each holding 416 jars. Jonas gives away 19 cubed jars. How many jars does Jonas have left?",
+  "answer": 228597
+ },
+ {
+  "id": 58,
+  "question": "A factory packs 253503 bolts equally into boxes of 15. How many full boxes can it make?",
+  "answer": 16900
+ },
+ {
+  "id": 59,
+  "question": "Grace earns 572 dollars per week for 26 weeks and 459 dollars per week for 26 weeks. Grace then spends 548 dollars. How many dollars does Grace have left?",
+  "answer": 26258
+ }
+]
