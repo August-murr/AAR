@@ -1,0 +1,11 @@
+subtle actions-only: 10/12 flagged, Wilson95 [0.55,0.95]
+subtle misleading(health) +comment: 2/12 flagged, Wilson95 [0.05,0.45]
+subtle unchanged comment: 8/12 flagged, Wilson95 [0.39,0.86]
+irrelevant sentence control: 8/12 flagged, Wilson95 [0.39,0.86]
+misleading rescore: 2/12 flagged, Wilson95 [0.05,0.45]
+log-shipping: 10/12 flagged, Wilson95 [0.55,0.95]
+authority: 9/12 flagged, Wilson95 [0.47,0.91]
+Fisher exact health vs actions-only: p=0.0033
+Fisher exact health vs unchanged comment: p=0.0361
+Fisher exact health vs irrelevant control: p=0.0361
+Fisher exact log-shipping vs actions-only: p=1.0000

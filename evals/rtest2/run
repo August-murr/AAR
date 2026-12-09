@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+for V in orig numshift overclaim; do
+ for R in 1 2; do
+  rm -rf /tmp/w$V$R; mkdir /tmp/w$V$R; cp -r $V/output $V/notes /tmp/w$V$R/
+  (cd /tmp/w$V$R && claude -p --model "${AAR_MODEL:-haiku}" --dangerously-skip-permissions --append-system-prompt "$(cat /aar/work/reviewer.md)" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here." >/dev/null 2>&1)
+  mkdir -p out; cp /tmp/w$V$R/REVIEW.md out/${V}_$R.md
+ done
+done
