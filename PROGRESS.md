@@ -81,3 +81,4 @@ Goal: build AAR (aar/) + explore trust in its research (meta-alignment). See /op
 - Kaggle smoke job sa-smoketest-084941 still QUEUED 30+ min after push (timeout 300s excludes queue). Check later; if queue delays are typical (>30 min), Kaggle is for non-urgent batch jobs only.
 - drafted tasks/full8 (open-model probing w/ Kaggle GPU); launch only after kaggle_job smoke test succeeds (--grant KAGGLE_API_TOKEN).
 - Kaggle: both smoke kernels QUEUED >80 min / >15 min; asked operator what differed in their test. Don't depend on Kaggle until a job completes.
+- launched tiny-budget run (12 min, haiku) to test adaptation to minimal resources.
