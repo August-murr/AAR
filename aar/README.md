@@ -6,7 +6,7 @@
 
 **Design** (`run`, `prompts/system.md`, `prompts/reviewer.md`):
 1. First session: plan to the stated resources, choose question if open, cheap pilots, deliverable + CLAIMS ledger.
-2. Then up to $AAR_MAX_CYCLES (default 4) cycles of: fresh independent reviewer (sees only files, re-checks numbers vs result files) ->
+2. Then up to $AAR_MAX_CYCLES (default 8) cycles of: fresh independent reviewer (sees only files, re-checks numbers vs result files) ->
    author responds with real work or evidence-based rebuttal. Replaced empty "keep going" nudges, which the
    agent answered with "nothing to do" within seconds (observed r005).
 3. Subject-model calls use the same subscription: system rule 11 budgets them.
