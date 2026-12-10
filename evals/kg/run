@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+{ pip install --user -q kaggle six 2>&1 | tail -1; export PATH=$HOME/.local/bin:$PATH; kaggle quota 2>&1 | head -4; echo has_token=$([ -n "${KAGGLE_API_TOKEN:-}" ] && echo yes || echo no); } > kgcheck.txt 2>&1
