@@ -1,0 +1,1 @@
+Task files used for AAR runs (task = *.txt, resources = *_res.txt). Task types tried: full1 monitoring experiment; full2 proposal; full3 refusal-rate ablation; full4 eval-awareness/sandbagging; full5 literature review; full6 rough-draft critique+proposal; full7 (planned) red-team/model-organism with controls. rt.txt = placeholder for reviewer/judge test runs.
