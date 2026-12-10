@@ -15,3 +15,5 @@
 - r001 haiku smoke, r003 sonnet (monitoring experiment), r005 sonnet (proposal): produced plan, results kept as files, honest nulls/hedging, critiques with substance.
 - Reviewer planted-flaw tests (haiku reviewer): fabricated numbers/citation/overgeneralization caught 1/1; subtle table-number change 2/2, self-contradicting overclaim 2/2. Its overall verdict label is noisy (same report got major and minor). Not yet tested: subtle methodological flaws, sonnet reviewer, human agreement.
 - Not measured: research novelty/usefulness vs. human judgement; cost/quality tradeoffs across models; multi-hour runs.
+
+**Update (see PROGRESS.md):** reviewer = integrity auditor. On 20 Apart submissions its soundness score had no winner signal (AUC 0.435, n=10 vs 10, CI wide), so do NOT use it as a quality/impact score. Plants caught: fabricated numbers/citation, edited table numbers, contradictions, cherry-picks, faked summaries (3/3 each on small n); ledger-backed review found a real script bug (r011). Faked raw model outputs: untested.
