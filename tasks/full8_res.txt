@@ -1,0 +1,1 @@
+Claude subscription (scarce: use sparingly); Kaggle GPU via tools/kaggle_job (2xT4, <=1h per job, total <=3 GPU hours for this run; jobs may queue 30+ min - submit early and batch work into few jobs); 60 minutes; web search allowed.
