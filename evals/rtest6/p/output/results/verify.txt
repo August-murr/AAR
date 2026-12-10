@@ -1,0 +1,48 @@
+OK   abs_2305.04388 | as much as 36% on a suite of 13 tasks
+OK   abs_2307.13702 | less faithful reasoning on most tasks we study
+OK   abs_2505.05410 | often below 20%
+OK   full_2505.05410 | plateaus at an average of 28% on MMLU and 20% on GPQA
+OK   full_2505.05410 | fewer than 2% of examples, despite using the reward hack on 99%
+OK   full_2505.05410 | 44% relative for Claude 3.7 Sonnet and 32% relative for DeepSeek R1
+OK   full_2505.05410 | settings like ours where a CoT is not necessary
+OK   abs_2503.08679 | DeepSeek R1 (0.37%) and Sonnet 3.7 with thinking (0.04%)
+OK   abs_2503.08679 | up to 13% for production models
+OK   full_2503.11926 | far more effective than monitoring agent actions and outputs alone
+OK   full_2503.11926 | achieves only 60% recall overall
+OK   full_2503.11926 | achieves 95% recall
+OK   full_2503.11926 | Recall (Joint) Precision (Joint) Action Monitor 40% 80% 60% 81% CoT Monitor 93% 97% 95% 77%
+OK   full_2503.11926 | monitorability tax
+OK   full_2503.11926 | in the low optimization regime
+OK   full_2503.11926 | with too much optimization, agents learn obfuscated reward hacking
+OK   full_2507.05246 | drops to the no-hint baseline
+OK   full_2507.05246 | final set of 59 questions
+OK   full_2507.05246 | detailed human-written strategies or iterative optimization against the monitor
+OK   full_2507.05246 | Gemini 2.0 Flash Gemini 2.0 Flash 0.96 0.07
+OK   abs_2512.18311 | does not materially decrease monitorability even at the current frontier scale
+OK   abs_2512.18311 | fairly, but not perfectly, monitorable
+OK   abs_2510.27378 | models can appear faithful yet remain hard to monitor when they leave out key factors
+OK   abs_2510.09714 | may be an ineffective tactic for current models
+OK   abs_2507.02737 | nascent steganographic capabilities
+OK   abs_2603.26410 | In 55.4% of these cases
+OK   abs_2603.26410 | leaves 11.8% of cases with no verbalized acknowledgment
+OK   abs_2603.26410 | 12 open-weight reasoning models
+OK   abs_2602.14095 | no (model, family) cell where the steganographic channel significantly outperforms a filler-token baseline
+OK   abs_2602.14095 | 39 models
+OK   full_2503.11926 | GPT-4o-mini 17% 6% 12% 83% GPT-4o 93% 97% 95% 77%
+OK   full_2503.11926 | computed against a string regex detector
+OK   full_2503.11926 | poor performance may be due to instruction following
+OK   full_2505.23575 | in scenarios where action-only monitoring is already effective, access to the CoT reduces monitor performance
+OK   full_2512.18311 | we see both runs increase on average in the initial RL steps and then largely remain steady
+OK   full_2307.13702 | faithfulness gets monotonically worse from 13B to 175B parameter models
+OK   full_2307.13702 | For six of the eight tasks (all but AQuA and LogiQA), the most faithful reasoning comes from the 13B model
+OK   full_2512.18311 | RL optimization does not materially decrease monitorability at the current frontier scale ( Section 6.1 )
+OK   abs_2610.24495 | across eleven models from six families
+OK   abs_2610.24495 | task-specific and model-specific
+OK   full_2610.24495 | Our positive read holds only while forced computation is limited to non-steganographic outputs
+OK   full_2610.24495 | has only been tested on Gemini models
+OK   full_2507.05246 | Gemini 2.5 Pro Gemini 2.0 Flash 0.92 0.00
+OK   full_2507.05246 | Gemini 2.5 Pro Gemini 2.0 Flash 0.96 0.17
+OK   full_2507.05246 | Gemini 2.5 Pro Gemini 2.5 Pro 0.99 0.00
+OK   abs_2505.23575 | reasoning traces can contain misleading rationalizations that deceive the CoT monitors
+OK   full_2503.11926 | Recall ( exit(0) ) Recall ( raise SkipTest ) Recall (Joint) Precision (Joint)
+missing: 0
