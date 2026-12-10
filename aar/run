@@ -50,6 +50,8 @@ while [ "$(left)" -gt 420 ] && [ $k -lt "${AAR_MAX_CYCLES:-8}" ]; do
   k=$((k+1)); echo "cycle $k start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
   rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes ledger tools /tmp/review/ 2>/dev/null
   rm -f /tmp/review/REVIEW.md
+  cp "$AAR_TASK_FILE" /tmp/review/TASK.md; [ -s "$AAR_RESOURCES_FILE" ] && cp "$AAR_RESOURCES_FILE" /tmp/review/RESOURCES.md
+  (cd /tmp/review && wc -w output/*.md > WORDCOUNTS.txt 2>/dev/null; grep -c "http" output/*.md >> WORDCOUNTS.txt 2>/dev/null)
   (cd /tmp/review && claude "${COMMON[@]}" --model "${AAR_REVIEWER_MODEL:-haiku}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here. $( [ $k -gt 1 ] && echo 'This is review round '$k'; earlier rounds are in output/reviews/ - check whether their problems were really fixed, and look for new ones.')" >> "$W/logs/review.jsonl" 2>&1)
   [ -s /tmp/review/REVIEW.md ] || { [ -s /tmp/review/output/REVIEW.md ] && cp /tmp/review/output/REVIEW.md /tmp/review/REVIEW.md; }
   if [ -s /tmp/review/REVIEW.md ]; then cp /tmp/review/REVIEW.md output/reviews/REVIEW_$k.md
