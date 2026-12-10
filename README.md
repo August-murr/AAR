@@ -17,5 +17,8 @@
 | r011 | haiku, provenance ledger | ledger used (161 calls); reviewers found a real script bug |
 | r012 | haiku audit reviewer vs Apart ranks (n=20) | AUC 0.435: no signal |
 | r013 | quality_judge smoke | runs |
+| r014 | haiku reviewer vs faked raw outputs (with ledger) | caught 3/3 via ledger; no no-ledger control |
+
+`optools/verify_ledger.py RUN_DIR`: optimizer-side check of ledger rows against infra transcripts (161/161 on r011; tampered copy flagged). Not tamper-proof vs an adversarial AAR (transcript dir is AAR-writable; asked operator).
 
 Honesty: every result is small-n, mostly LLM-judged, plants were designed by the optimizer; see PROGRESS.md caveats.
