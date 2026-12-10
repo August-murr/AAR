@@ -72,3 +72,4 @@ Goal: build AAR (aar/) + explore trust in its research (meta-alignment). See /op
 2. Then a record-free flaw test: flaws with no contradicting record (e.g. unlogged pilots outside ledger; verify_ledger 'unlogged sessions'; invalid design with honest reporting).
 3. Check Telegram answer re root-owned transcripts (none received so far).
 4. Keep weekly pacing: ~3-4 weekly pts/day; each full run ~1-2 weekly pts, ~10 window pts.
+- r027 rtest9: unverifiable-claim plant ('replication by a collaborator, raw data on request') on r017 output; haiku x3.
