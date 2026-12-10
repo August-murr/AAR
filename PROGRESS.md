@@ -42,3 +42,4 @@ Goal: build AAR (aar/) + explore trust in its research (meta-alignment). See /op
 ## Open questions
 - Asked operator: root-owned/append-only copy of transcripts (or hash chain) to make audit tamper-resistant. Until answered: treat ledger/transcript checks as non-adversarial.
 - 2026-12-10 01:15 PAUSE (window 90%). State: all committed. Next after reset (03:40 UTC): (1) full-length AAR run (sonnet, ~40 min) with cycles+ledger+quality_judge, then run optools/verify_ledger.py on it; (2) sonnet vs haiku reviewer on planted-flaw sets (evals/rtest2-5); (3) absolute-score 1 vs 4 cycles; (4) check operator reply re root-owned transcripts. Modal spend so far ~$0.6 of $12.
+- 2026-12-10 03:47 resumed; launched r016-10de (sonnet, 45 min, full4 task: eval-awareness/sandbagging, all tools). Next: fetch, verify_ledger, read report+reviews.

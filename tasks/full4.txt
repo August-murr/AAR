@@ -1,0 +1,1 @@
+Theme: evaluation awareness / sandbagging of language models. Choose your own small, checkable research question under this theme, run an experiment with Claude models as subjects, and write a short research report (output/report.md, about 1000 words) with honest uncertainty.
