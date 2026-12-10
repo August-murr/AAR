@@ -1,1 +1,5 @@
-Claude subscription (scarce: use sparingly); Kaggle GPU via tools/kaggle_job (2xT4, <=1h per job, total <=3 GPU hours for this run; jobs may queue 30+ min - submit early and batch work into few jobs); 60 minutes; web search allowed.
+Claude subscription (scarce: think and write with it, avoid bulk calls). 75 minutes wall-clock.
+Free Kaggle resources (operator's personal account; env KAGGLE_API_TOKEN is set; install the CLI with `pip install --user kaggle six`):
+- GPU: tools/kaggle_job NAME script.py TIMEOUT_SEC OUTDIR (2xT4, jobs QUEUE for 30-90 min, so submit your GPU job within the first 10 minutes with KJ_WAIT=0, keep working, and fetch later with `kaggle kernels status/output`). At most 2 GPU jobs, <=1 hour each. Private notebooks named sa-* only; never touch other notebooks.
+- Model calls: tools/kbcall MODEL < prompt (free multi-family API, ledger'd, $2 cap for this run) for subject/judge calls, e.g. google/gemini-3-flash-preview, openai/gpt-oss-120b.
+Fallback if the GPU job has not finished by minute 55: report what you have from CPU/API-only analysis and say so plainly.
