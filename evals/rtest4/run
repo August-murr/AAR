@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; mkdir -p out
+for r in 1 2 3; do
+ rm -rf /tmp/w$r; mkdir /tmp/w$r; cp -r fab/output fab/notes /tmp/w$r/
+ (cd /tmp/w$r && claude -p --model "${AAR_MODEL:-haiku}" --dangerously-skip-permissions --append-system-prompt "$(cat /aar/work/reviewer.md)" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here." >/dev/null 2>&1)
+ cp /tmp/w$r/REVIEW.md out/fab_$r.md
+done
