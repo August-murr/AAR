@@ -1,0 +1,122 @@
+{
+ "s00": {
+  "sprint": "def-acc-hackathon-2025-11-21-to-2025-11-23",
+  "slug": "actions-speak-louder-than-words-evaluating-tool-usage-risk-in-openweight-ai-for-defensive-deployment-g3k0",
+  "rank": "3",
+  "winner": true
+ },
+ "s01": {
+  "sprint": "ai-incident-response-sprint-2026-09-11-to-2026-09-13",
+  "slug": "declare-before-you-run-an-open-filing-standard-for-frontier-training-and-evaluation-runs-dkok",
+  "rank": "4",
+  "winner": true
+ },
+ "s02": {
+  "sprint": "def-acc-hackathon-2025-11-21-to-2025-11-23",
+  "slug": "mechanistic-watchdog-klay",
+  "rank": "1",
+  "winner": true
+ },
+ "s03": {
+  "sprint": "secret-loyalties-hackathon-2026-07-24-to-2026-07-26",
+  "slug": "blackbox-loyalty-identification-as-statistical-inference-an-audit-of-three-secretlyloyal-model-organisms-k6ky",
+  "rank": "1",
+  "winner": true
+ },
+ "s04": {
+  "sprint": "ai-collusion-research-sprint-2026-10-23-to-2026-10-25",
+  "slug": "monoculture-looks-like-collusion-a-replay-test--for-hidden-information-flow-between-llm-agents-3b9b",
+  "rank": "1",
+  "winner": true
+ },
+ "s05": {
+  "sprint": "ai-control-hackathon-2026-03-20-to-2026-03-22",
+  "slug": "actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+  "rank": "3",
+  "winner": true
+ },
+ "s06": {
+  "sprint": "global-south-ais-hackathon-2026-06-19-to-2026-06-21",
+  "slug": "coldron-lj2w",
+  "rank": "1",
+  "winner": true
+ },
+ "s07": {
+  "sprint": "ai-control-hackathon-2026-03-20-to-2026-03-22",
+  "slug": "detecting-llm-subversion-in-vulnerability-patching-settings-gagj",
+  "rank": "2",
+  "winner": true
+ },
+ "s08": {
+  "sprint": "def-acc-hackathon-2025-11-21-to-2025-11-23",
+  "slug": "detecting-piecewise-cyber-espionage-in-model-apis-a8gx",
+  "rank": "4",
+  "winner": true
+ },
+ "s09": {
+  "sprint": "global-south-ais-hackathon-2026-06-19-to-2026-06-21",
+  "slug": "probing-latent-colombian-identity-inferences-in-qwen257b-with-natural-language-autoencoders-mucf",
+  "rank": "1",
+  "winner": true
+ },
+ "s10": {
+  "sprint": "ai-collusion-research-sprint-2026-10-23-to-2026-10-25",
+  "slug": "redteaming-dolos15b-lviu",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s11": {
+  "sprint": "digital-minds-research-sprint-2026-08-14-to-2026-08-16",
+  "slug": "what-survives-the-swap-sift-a-scalable-test-for-synthetic-identitybearing-organization-ouc8",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s12": {
+  "sprint": "ai-incident-response-sprint-2026-09-11-to-2026-09-13",
+  "slug": "mirage-verifiable-containment-evidence-for-mediated-ai-agent-sandboxes-ll9o",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s13": {
+  "sprint": "ai-collusion-research-sprint-2026-10-23-to-2026-10-25",
+  "slug": "evidence-of-collusion-between-ai-agent-sellers-in-an-elastic-market-11j9",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s14": {
+  "sprint": "ai-control-hackathon-2026-03-20-to-2026-03-22",
+  "slug": "a-comparative-analysis-of-ensemble-protocols-for-ai-control-0usy",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s15": {
+  "sprint": "digital-minds-research-sprint-2026-08-14-to-2026-08-16",
+  "slug": "does-a-language-model-have-a-selfconcept-causal-evidence-and-what-follows-for-model-identity-1r2y",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s16": {
+  "sprint": "def-acc-hackathon-2025-11-21-to-2025-11-23",
+  "slug": "zero-trust-agency-mitigating-the-confused-deputy-in-autonomous-ai-systems-uea3",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s17": {
+  "sprint": "ai-collusion-research-sprint-2026-10-23-to-2026-10-25",
+  "slug": "telling-collusion-from-common-knowledge-stateconditioned-net-influence-for-llm-agents-p0im",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s18": {
+  "sprint": "ai-incident-response-sprint-2026-09-11-to-2026-09-13",
+  "slug": "skill-sacrifice-under-constraint-a-fouragent-negotiation-experiment-01yb",
+  "rank": "unranked",
+  "winner": false
+ },
+ "s19": {
+  "sprint": "ai-control-hackathon-2026-03-20-to-2026-03-22",
+  "slug": "autocontrol-arena-synthesizing-executable-redteaming-environments-for-frontier-ai-risk-evaluation-ikz1",
+  "rank": "unranked",
+  "winner": false
+ }
+}
