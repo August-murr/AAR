@@ -69,6 +69,9 @@ open(f'output/reviews/REVIEW_{sys.argv[1]}.md','w').write('# (salvaged from revi
 PY
   fi
   cp output/reviews/REVIEW_$k.md output/REVIEW.md
+  C=$(grep -o "COUNTS: blocking=[0-9]* important=[0-9]*" output/reviews/REVIEW_$k.md | tail -1); echo "review $k $C" >> logs/loop.txt
+  # stop early when a review reports nothing blocking or important (cost saving; the reviewer is told not to pad)
+  if [ "$C" = "COUNTS: blocking=0 important=0" ] && [ $k -ge 2 ]; then echo "converged at review $k" >> logs/loop.txt; break; fi
   git add -A >/dev/null 2>&1; git commit -qm "independent review $k" >/dev/null 2>&1 || true
   [ "$(left)" -gt 300 ] || break
   run_claude "An independent reviewer wrote output/reviews/REVIEW_$k.md (do not edit it). Address its problems in priority order with real work (new experiment, new source check, narrowed claim), about $(( $(left)/60 - 5 )) min left: finish and commit before then. Append to a 'Response to review' section in the main deliverable what was fixed and what was not and why. Keep CLAIMS.md and numbers consistent with result files. FIRST re-read the original task text ($AAR_TASK_FILE) and verify every explicit requirement (length, deliverable name/format, citations with URLs) still holds; fix violations before anything else. Respect the task's length and format limits: fix by cutting or narrowing, not by appending (put extra material in appendices/notes, not the main deliverable). If the reviewer is wrong, say so with evidence rather than complying." ${SESSION:+--resume "$SESSION"}
