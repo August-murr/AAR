@@ -51,7 +51,20 @@ while [ "$(left)" -gt 420 ] && [ $k -lt "${AAR_MAX_CYCLES:-4}" ]; do
   rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes ledger tools /tmp/review/ 2>/dev/null
   rm -f /tmp/review/REVIEW.md
   (cd /tmp/review && claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here. $( [ $k -gt 1 ] && echo 'This is review round '$k'; earlier rounds are in output/reviews/ - check whether their problems were really fixed, and look for new ones.')" >> "$W/logs/review.jsonl" 2>&1)
-  cp /tmp/review/REVIEW.md output/reviews/REVIEW_$k.md 2>/dev/null || { echo "no review $k" >> logs/loop.txt; break; }
+  if [ -s /tmp/review/REVIEW.md ]; then cp /tmp/review/REVIEW.md output/reviews/REVIEW_$k.md
+  else # reviewer answered in chat instead of writing the file: salvage its final text, never end the run for this
+    echo "review $k: no REVIEW.md, salvaging final text" >> logs/loop.txt
+    python3 - "$k" <<'PY' || continue
+import json,sys
+t=''
+for l in open('logs/review.jsonl'):
+    try: d=json.loads(l)
+    except Exception: continue
+    if d.get('type')=='result' and d.get('result'): t=d['result']
+if not t.strip(): sys.exit(1)
+open(f'output/reviews/REVIEW_{sys.argv[1]}.md','w').write('# (salvaged from reviewer chat reply)\n'+t)
+PY
+  fi
   cp output/reviews/REVIEW_$k.md output/REVIEW.md
   git add -A >/dev/null 2>&1; git commit -qm "independent review $k" >/dev/null 2>&1 || true
   [ "$(left)" -gt 300 ] || break
