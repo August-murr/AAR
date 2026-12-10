@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+{ id; echo "CFG=$CLAUDE_CONFIG_DIR"; ls -ld "$CLAUDE_CONFIG_DIR" "$CLAUDE_CONFIG_DIR"/projects 2>&1; touch "$CLAUDE_CONFIG_DIR/projects/x_test" 2>&1 && echo WRITABLE_projects; ls -ld /aar /aar/work 2>&1; } > cfgcheck.txt 2>&1
