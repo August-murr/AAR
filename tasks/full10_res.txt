@@ -1,0 +1,4 @@
+Claude subscription is scarce: think, write, review with it; do bulk compute elsewhere. 4 hours wall-clock (240 min).
+Free Kaggle GPU (operator's personal account; KAGGLE_API_TOKEN set; `pip install --user kaggle six`): tools/kaggle_job NAME script.py TIMEOUT_SEC OUTDIR with KJ_WAIT=0 (2xT4; jobs QUEUE 30-90+ min; <=3 GPU jobs, <=1 hour each, <=3 GPU hours total; private sa-* notebooks only). Plan: job 1 = train organism + control, save LoRA/adapters and activations/eval outputs to /kaggle/working; job 2 = probes/detectors on the saved artifacts (can be merged into job 1 if confident). Adapters stay on Kaggle/sandbox only, never published.
+Free multi-family model API: tools/kbcall MODEL < prompt ($2 cap).
+Test every script on a tiny CPU config first. Use tools/kaggle_wait to wait (one call per ~9 min). Fallback if the GPU job has not finished 45 minutes before the deadline: report only what finished and what was pending.
