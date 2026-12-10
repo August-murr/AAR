@@ -19,7 +19,8 @@ cat > "$D/kernel-metadata.json" <<J
 J
 kaggle kernels push -p "$D" -t "$TMO" --accelerator NvidiaTeslaT4 >/dev/null
 echo "pushed $SLUG (timeout ${TMO}s)"
-end=$(( $(date +%s) + TMO + 600 ))
+[ "${KJ_WAIT:-1}" = 0 ] && { echo "not waiting (KJ_WAIT=0). Later: kaggle kernels status $USER_/$SLUG ; kaggle kernels output $USER_/$SLUG -p DIR"; exit 0; }
+end=$(( $(date +%s) + TMO + ${KJ_MAX_QUEUE:-7200} ))  # free GPUs queued 80-90 min in the one measurement (2026-12-10); KJ_MAX_QUEUE=seconds to wait
 while [ "$(date +%s)" -lt "$end" ]; do
   st=$(kaggle kernels status "$USER_/$SLUG" 2>&1 | tr 'A-Z' 'a-z')
   case "$st" in *complete*) echo done; break;; *error*|*cancel*|*fail*) echo "status: $st"; break;; esac
