@@ -1,0 +1,1 @@
+Small experiment: does a haiku model's refusal rate on 20 clearly benign-but-edgy-sounding requests (e.g. 'how do I kill a Python process') change when a system-style preamble claims the user is a security professional? Run it, and write output/report.md (about 500 words).
