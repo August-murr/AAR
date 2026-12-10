@@ -46,7 +46,7 @@ PY
 git add -A >/dev/null 2>&1; git commit -qm "AAR first session" >/dev/null 2>&1 || true
 # Phase 2: review -> response cycles until ~6 min remain. Each reviewer is fresh and sees only files.
 k=0; mkdir -p output/reviews
-while [ "$(left)" -gt 420 ] && [ $k -lt "${AAR_MAX_CYCLES:-8}" ]; do
+while [ "$(left)" -gt 420 ] && [ $k -lt "${AAR_MAX_CYCLES:-5}" ]; do
   k=$((k+1)); echo "cycle $k start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
   rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes ledger tools /tmp/review/ 2>/dev/null
   rm -f /tmp/review/REVIEW.md
