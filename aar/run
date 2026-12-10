@@ -23,6 +23,10 @@ ${RES:-(none stated: assume a Claude subscription only, and be frugal)}
 
 # Deadline
 $AAR_DEADLINE_ISO (epoch $AAR_DEADLINE). Check \`date +%s\` regularly. Start with notes/plan.md as your rules require."
+CONT=""; if [ -s notes/plan.md ] || [ -s notes/pending_jobs.md ]; then CONT="
+
+NOTE: this directory contains work from a PREVIOUS run (notes/, output/, ledger/). Continue it, do not restart: read notes/plan.md, notes/log.md and notes/pending_jobs.md first, check pending Kaggle jobs (kaggle kernels status / output), and fold finished results in with the same provenance rules."; fi
+P1="$P1$CONT"
 SESSION=""
 run_claude(){ # prompt [extra args...]
   local p="$1"; shift
