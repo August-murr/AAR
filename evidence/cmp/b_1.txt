@@ -1,0 +1,27 @@
+Y is the better proposal.
+
+**X** has a tight, well-defined question: does re-running code add detection beyond logs and code? Its design is concrete, with an explicit rotation matrix, a power simulation, and outcome regions defined in advance. It is also candid about its limits. Several things count against it.
+- It is narrow. It has one main contrast, and its hypotheses beyond that are cut or only descriptive.
+- By its own admission the main test is underpowered. At 24 reviewers it can only detect large gains of about 25 points.
+- Large parts are taken up by simulation details and process notes: a "Response to review" section, references to harness commits, and file paths. These show process more than they inform the reader.
+- The notes on a local pre-registration and unfixed review items read as unfinished.
+- The AI-assistant condition was dropped, so the proposal says little about AI-assisted oversight, which is the core of the task.
+
+**Y** has a broader and more relevant design. It covers four reviewer setups: unaided human, human plus AI critic, a critic that is wrong by design, and AI-only. It tests four hypotheses that are meaningful for alignment oversight.
+- Reviewers catch epistemic flaws less often than mechanical ones.
+- AI critics help unevenly.
+- Reviewers over-trust a critic's "no issues" verdict.
+- Flaws optimized against a reviewer are harder to catch.
+
+The wrong-by-design critic and the optimized-flaw comparison are more novel and more relevant to a skeptical alignment researcher than X's execution contrast. Y also has:
+- falsifiers for every hypothesis, plus a premise-level falsifier;
+- a flagged confound between flaw family and visibility, with a mitigation;
+- an honest power section that concludes the hypotheses are exploratory;
+- a related-work section that states which sources it opened;
+- a closing statement that seeded-flaw detection is necessary but not sufficient for trust.
+
+Y's weaknesses are real but smaller. The design is less operationally precise than X's. The between-subjects groups of 10 are underpowered, which Y admits. The 4-hour sessions are optimistic. Some of the power-simulation file listing is clutter.
+
+X is more rigorous on one narrow question. Y gives a skeptical senior researcher a more useful and more novel picture, and it is just as candid about its limits.
+
+WINNER: Y

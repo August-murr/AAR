@@ -1,0 +1,23 @@
+Y is the better proposal.
+
+**Y's strengths**
+- **Sharper question.** Y asks whether letting reviewers re-run code adds detection beyond logs and code. It positions this against Luo et al., which it found late and used to narrow its own gap. That is a concrete, defensible contribution.
+- **Better design.** Y uses an explicit rotation so that no reviewer sees two variants of one scenario. The matrix is balanced and checked in code. The primary contrast is a paired, within-reviewer comparison. It adds guardrails against gaming: AUROC of confidence and a false-positive check. It also adds a time-matched sensitivity analysis, which addresses the obvious confound that replication takes longer.
+- **Honest power analysis.** Y states plainly that 24 reviewers can only confirm or rule out large (~25-point) gains. It makes H1 confirmatory only at ≥48 reviewers, and it sets outcome regions (supported, falsified, inconclusive) in advance. It also admits that a true 20-point gain would usually land inconclusive. Its limitations are stated candidly: no GLMM, a local pre-registration that is not an external timestamp, unsecured recruitment, and a shallow literature search.
+- **Falsifier.** H1 gets a quantitative falsifier. H2 and H3 are openly labelled descriptive, not given token falsifiers.
+
+**Y's weaknesses**
+- It reads like a log of review rounds. The "Response to review" section and the many `power_sim` variants add clutter.
+- Its scope is narrower and less novel in framing. It has no over-trust or anchoring arm, because it cut the AI-assistant condition.
+- It leaves several known issues unfixed.
+
+**X's strengths and weaknesses**
+- X has broader and more appealing hypotheses: a gap between flaw families, over-trust in a wrong AI critic, and optimized flaws. It also names a flaw-family confound (H1).
+- Its design is looser. Each report is flawed in only one version, and the 16/14 split is awkward. The numbers don't quite reconcile: reviewers see 12 reports from a mixed pool, with 4 conditions across 30 reviewers.
+- Four hypotheses, none adequately powered, makes the study mostly exploratory. X admits this, but the falsifiers in §6 are stated as if they were testable. They use thresholds like "CI excluding a 20-point gap" that the study can't deliver.
+- Its sims are superseded versions, and the 4-hour reviewer session conflicts with the ~20 minutes per report.
+- Its related-work section is honest about what it did and didn't read.
+
+**Verdict.** X is more ambitious but diffuse and underpowered across all four hypotheses. Y commits to one well-posed contrast with a balanced design and falsifier rules that match its power. A skeptical senior researcher would trust Y's claims more.
+
+WINNER: Y

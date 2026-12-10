@@ -1,0 +1,21 @@
+Y is the better proposal.
+
+**Soundness.** Y's central question is narrow and well defined: does letting reviewers re-run code add detection beyond logs and code? It builds on a concrete gap left by Luo et al. Its assignment matrix is explicit and balanced: a rotation where no reviewer sees two variants of the same scenario, with 3 flawed reviews per condition for each reviewer. Its power analysis uses the allocation it would actually run, and it follows up with sensitivity checks on the baseline, on heterogeneity, and on within-stratum contrasts. It sets decision regions in advance (supported, falsified for effects of interest, inconclusive). It also says plainly that a true 20-point gain would usually come out inconclusive.
+
+**Honesty about limits.** Both proposals are candid. Y goes further:
+- It calls its own preregistration a local draft that isn't externally timestamped.
+- It says recruitment is unsecured.
+- It labels H1 confirmatory only if at least 48 reviewers are recruited.
+- It lists which review criticisms it left unfixed.
+
+X is also honest. It flags its superseded power simulations and says no hypothesis is adequately powered. But it still lists four hypotheses, with specific effect sizes and falsifiers, that its own power analysis says it can't test.
+
+**Concreteness.** Y gives scenarios, an allocation rule, metrics, guardrails (false-positive rate and AUROC so that "flag everything" can't score well), and a cost estimate. X gives a reasonable design. Its reviewer allocation is looser, with 12 reviews per reviewer drawn from 30 reports across four conditions. H1 is also confounded by construction, since mechanical flaws leave concrete traces, as X itself notes. Its H3 condition, an AI critic that is wrong by design, is a nice idea.
+
+**Novelty.** X covers more ground and has some good ideas: over-trust in the AI critic, and flaws optimized against a reviewer. Y's contrast is narrower but better placed against the literature. Y also names the closest prior work, while X's differentiation from FLAWS rests on an abstract page and a search summary.
+
+**Clarity.** X is easier to skim. Y's power section is dense and its "Response to review" section is process noise that a skeptical reader doesn't need. This costs Y some points, but not enough to outweigh its stronger rigor.
+
+Overall, a skeptical senior researcher would trust Y's claims more. They are narrower, and each one is backed by a matching analysis.
+
+WINNER: Y
