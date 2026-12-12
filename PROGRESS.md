@@ -99,3 +99,4 @@ Goal: build AAR (aar/) + explore trust in its research (meta-alignment). See /op
 - aar/ made self-contained and resource-agnostic: no references to optools/evidence/PROGRESS or sandbox paths (grep clean); prompts rules 10-14,16 reworded (resources text authoritative; nothing assumed: Kaggle, API, web, length); Kaggle/kbcall helpers optional and key-dependent; README rewritten (run, task/resources format, outputs, evidence with caveats, limitations).
 - End-to-end check of a clean copy (r032, haiku, 10 min, --max-usage 5; $0.01, ~1 weekly pt): finished, 12 ledger rows (cap 15), report 307 words (asked ~150: length overrun again), 1 review (blocking=2 important=0), response phase skipped for lack of time (<300 s left). Works; known limitation already in README.
 - Frozen commit: see git log (commit message 'FROZEN AAR').
+- Frozen AAR commit: 3f36d7e (aar/ at that commit).
