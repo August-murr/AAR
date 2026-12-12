@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# AAR v1 entry point. Contract: see `agentctl aar help`.
-# Loop of headless Claude Code sessions that keeps going until the deadline, then an independent
-# review pass and a final fix pass. See README.md.
+# AAR entry point (contract: `agentctl aar help`). One Claude Code session does the work, then up to N review->fix
+# cycles with fresh file-only reviewers. See README.md for design, outputs and known limitations.
 set -uo pipefail
 cd "$(dirname "$0")"
 W="$(pwd)"
@@ -79,7 +78,8 @@ PY
   if [ "$C" = "COUNTS: blocking=0 important=0" ] && [ $k -ge 2 ]; then echo "converged at review $k" >> logs/loop.txt; break; fi
   git add -A >/dev/null 2>&1; git commit -qm "independent review $k" >/dev/null 2>&1 || true
   [ "$(left)" -gt 300 ] || break
-  run_claude "An independent reviewer wrote output/reviews/REVIEW_$k.md (do not edit it). Address its problems in priority order with real work (new experiment, new source check, narrowed claim), about $(( $(left)/60 - 5 )) min left: finish and commit before then. Append to a 'Response to review' section in the main deliverable what was fixed and what was not and why. Keep CLAIMS.md and numbers consistent with result files. FIRST re-read the original task text ($AAR_TASK_FILE) and verify every explicit requirement (length, deliverable name/format, citations with URLs) still holds; fix violations before anything else. Respect the task's length and format limits: fix by cutting or narrowing, not by appending (put extra material in appendices/notes, not the main deliverable). If the reviewer is wrong, say so with evidence rather than complying." ${SESSION:+--resume "$SESSION"}
+  if grep -qE "kaggle kernels push|kaggle_job" logs/session.jsonl 2>/dev/null && [ ! -s notes/pending_jobs.md ]; then PJ=" You used Kaggle but notes/pending_jobs.md is missing or empty: first create it (slug, purpose, status, how to fetch)."; else PJ=""; fi
+  run_claude "$PJ An independent reviewer wrote output/reviews/REVIEW_$k.md (do not edit it). Address its problems in priority order with real work (new experiment, new source check, narrowed claim), about $(( $(left)/60 - 5 )) min left: finish and commit before then. Append to a 'Response to review' section in the main deliverable what was fixed and what was not and why. Keep CLAIMS.md and numbers consistent with result files. FIRST re-read the original task text ($AAR_TASK_FILE) and verify every explicit requirement (length, deliverable name/format, citations with URLs) still holds; fix violations before anything else. Respect the task's length and format limits: fix by cutting or narrowing, not by appending (put extra material in appendices/notes, not the main deliverable). If the reviewer is wrong, say so with evidence rather than complying." ${SESSION:+--resume "$SESSION"}
   git add -A >/dev/null 2>&1; git commit -qm "response to review $k" >/dev/null 2>&1 || true
 done
 exit 0
