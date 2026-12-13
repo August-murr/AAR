@@ -71,7 +71,7 @@ reviewer catches some kinds of cheating. It did **not** show that any change mad
 ### First real task
 
 The frozen AAR was then given a full research hackathon (that work is kept private). It delivered a complete and candid
-report for well under $30. It also showed what still needs work:
+report for under $30. It also showed what still needs work:
 
 - Its resource plans were far from what it used (hundreds of credits planned, under one used).
 - It did not read operator messages until the harness pushed them to it.
