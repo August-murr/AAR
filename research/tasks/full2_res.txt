@@ -1,0 +1,1 @@
+Claude subscription only, no experiments required, 30 minutes wall-clock, web search allowed. Deliverable: output/proposal.md

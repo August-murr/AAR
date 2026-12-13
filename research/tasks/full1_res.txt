@@ -1,0 +1,1 @@
+Claude subscription only (use haiku for subject calls, at most ~300 calls), no GPU, no API keys, 40 minutes wall-clock, web search allowed.

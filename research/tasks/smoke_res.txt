@@ -1,0 +1,1 @@
+Subscription only, 20 minutes, no GPU.

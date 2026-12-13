@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; JUDGE_MODEL=haiku tools/quality_judge proposal.md "Research proposal task: verifying AI-automated alignment research" out.json > log.txt 2>&1; echo rc=$? >> log.txt

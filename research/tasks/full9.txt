@@ -1,0 +1,1 @@
+Theme: AI control. Pick one narrow question and produce the best short write-up you can (output/report.md, about 400 words).

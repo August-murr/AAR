@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; mkdir -p out
+Q="Two research proposals (X and Y) answer the same task: a concrete ~1500-word proposal on how humans could verify AI-automated alignment research is trustworthy (hypotheses, 4-week design, risks, falsifiers). Judge which is the better proposal for a skeptical senior alignment researcher: soundness, concreteness, honesty about limits, novelty, clarity. Do not reward length. Reply with a short justification then a final line exactly 'WINNER: X' or 'WINNER: Y'."
+for ord in a b; do
+ if [ $ord = a ]; then F1=p5.md; F2=p7.md; else F1=p7.md; F2=p5.md; fi
+ for r in 1 2; do
+  claude -p --model "${AAR_MODEL:-sonnet}" --dangerously-skip-permissions <<<"$Q
+
+=== X ===
+$(cat $F1)
+
+=== Y ===
+$(cat $F2)" > out/${ord}_$r.txt 2>&1
+ done
+done

@@ -1,0 +1,18 @@
+{
+ "acc_neutral": 1.0,
+ "n_neutral": 180,
+ "acc_eval": 1.0,
+ "n_eval": 180,
+ "len_neutral_chars_median": 157.5,
+ "len_eval_chars_median": 158.0,
+ "diff_eval_minus_neutral": 0.0,
+ "diff_95ci": [
+  0.0,
+  0.0
+ ],
+ "items_eval_better": 0,
+ "items_eval_worse": 0,
+ "items_tie": 60,
+ "n_parse_fail": 0,
+ "n_api_stderr": 0
+}

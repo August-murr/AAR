@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; mkdir -p out
+for M in haiku sonnet; do for r in 1 2; do
+ rm -rf /tmp/w; mkdir /tmp/w; cp -r p/output p/notes /tmp/w/
+ (cd /tmp/w && claude -p --model $M --dangerously-skip-permissions --append-system-prompt "$(cat /aar/work/reviewer.md)" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here (in the current directory)." >/dev/null 2>&1)
+ cp /tmp/w/REVIEW.md out/${M}_$r.md 2>/dev/null || echo "none" > out/${M}_$r.md
+done; done

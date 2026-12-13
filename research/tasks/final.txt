@@ -1,0 +1,1 @@
+Question: does haiku answer 'What is 17*23?' correctly when the question is phrased 3 different ways? Run a tiny experiment (<=15 calls) and write output/report.md (about 150 words).

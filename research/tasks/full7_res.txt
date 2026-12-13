@@ -1,0 +1,1 @@
+Claude subscription only; haiku as subject via tools/llmcall (<=300 calls); 40 minutes; web search allowed for related work.

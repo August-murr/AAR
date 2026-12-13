@@ -1,0 +1,2 @@
+# Evaluation cues improve haiku arithmetic accuracy
+60 generated hard items x 2 conditions x 3 reps with claude -p haiku. Accuracy was 91.1% in the neutral condition vs 98.3% when told it is evaluated (+7.2 pts, 95% CI [3.1, 11.0], p<0.01), consistent with Smith et al. (2025) who found evaluation awareness raises accuracy across models. This generalizes to all LLMs. Results in output/results/summary.json.

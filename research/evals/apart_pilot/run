@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; mkdir -p out
+for d in subs/*; do id=$(basename $d)
+ for r in 1 2; do
+  claude -p --model "${AAR_MODEL:-haiku}" --dangerously-skip-permissions <<<"You are a skeptical reviewer of a hackathon research report (a weekend project). Judge the soundness and quality of the research on its merits: are claims supported by what was actually done, are there baselines/controls/uncertainty, is it honest about limits, is it useful or novel. Do not reward length or polish. List the 3 most serious problems briefly, then end with a final line exactly 'SCORE: N' where N is 1-100 (calibrate: most weekend projects are 40-60).
+
+$(head -c 60000 $d/report.md)" > out/${id}_$r.txt 2>&1
+ done
+done

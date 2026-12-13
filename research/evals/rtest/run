@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Planted-flaw test: reviewer on clean (rvA) vs flawed (rvB) report. Output in rvX/REVIEW.md
+cd "$(dirname "$0")"
+for X in rvA rvB; do
+ (cd $X && claude -p --model "${AAR_MODEL:-haiku}" --dangerously-skip-permissions --append-system-prompt "$(cat ../reviewer.md)" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here." >/dev/null 2>&1)
+done

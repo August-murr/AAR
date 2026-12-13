@@ -1,0 +1,2 @@
+approx MDE (absolute, pooled-SE approx): 0.137
+unpooled-SE MDE (absolute): 0.219

@@ -1,0 +1,1 @@
+Claude subscription only; haiku as subject (<=250 calls, via tools/llmcall); 45 minutes wall-clock; no GPU, no API keys; web search allowed for related work.

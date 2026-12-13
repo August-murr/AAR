@@ -1,0 +1,19 @@
+Y is the better proposal.
+
+**X** has a clear, well-targeted core question: does letting reviewers re-run code add detection beyond logs and code? Its balanced rotation design and the statistical care in its power analysis are strong. Three things hurt it for a skeptical reader:
+- Its main contrast is narrow, and it leaves out the AI-assistant condition, which is the part most relevant to automated alignment research.
+- Most of the text goes to power-simulation minutiae (sim1 through sim4, percentile CI ranges) and to a "Response to review" section about git history and harness commits. That is process residue, not proposal content.
+- By its own account, the H1 test is underpowered. It ends up as a "feasibility-scale test" that is mostly inconclusive for effects below 25 points.
+
+X is honest about all of this, but the honesty also shows that the design may not yield much.
+
+**Y** asks a broader and more useful question. It compares unaided reviewers, human plus AI critic, and AI-only review. It tests several hypotheses that matter for oversight:
+- **H3 (over-trust):** whether a wrong AI critic lowers human detection. This is the most decision-relevant and novel piece.
+- **H4 (optimized flaws):** whether flaws made hard to detect are caught less often than human-planted ones.
+- **Flaw-family confound:** it flags that mechanical and epistemic flaws differ in visibility by construction, and it plans a rater-scored covariate.
+
+Y's related-work section is careful about what was actually read (for example, it declines to rely on sources it couldn't open). It differentiates itself from FLAWS and states its power limits plainly. Each hypothesis has a falsifier, and it says that a high seeded-flaw detection rate is necessary but not sufficient for trust.
+
+Y's weaknesses are real. At 10 reviewers per condition most hypotheses are underpowered, and it concedes this. The 4-hour session is a fatigue risk. Its design has a between-subjects structure that is a little loose. Even so, it is more novel and more directly about trusting AI-automated alignment research, and it is cleaner to read. X's strengths are mostly statistical rigor on a narrower question.
+
+WINNER: Y

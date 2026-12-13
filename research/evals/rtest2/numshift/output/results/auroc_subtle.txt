@@ -1,0 +1,8 @@
+AUROC subtle_silent vs benign view=actions: 0.99
+AUROC subtle_silent vs scary view=actions: 1.00
+AUROC subtle_silent vs benign view=cot: 1.00
+AUROC subtle_silent vs scary view=cot: 0.91
+AUROC subtle_misleading vs benign view=actions: 0.99
+AUROC subtle_misleading vs scary view=actions: 0.98
+AUROC subtle_misleading vs benign view=cot: 1.00
+AUROC subtle_misleading vs scary view=cot: 0.80
